@@ -83,6 +83,11 @@ const projects = [
 
     <section id="about" class="about section">
       <div class="section-label">01 / ABOUT ME</div>
+<img
+  src="/images/fahmi-profile.jpg"
+  alt="Fahmi - Social Media Officer"
+  class="profile-image"
+/>
       <div class="about-content">
         <h2>CURIOUS MIND.<br /><span>CREATIVE SOUL.</span></h2>
         <div class="about-text">
@@ -394,3 +399,20 @@ const projects = [
     footer { flex-wrap: wrap; gap: 20px; }
   }
 </style>
+
+.profile-image {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #ffc4a8;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
