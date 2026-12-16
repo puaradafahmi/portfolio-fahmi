@@ -1,50 +1,396 @@
+
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+const services = [
+  {
+    number: "01",
+    title: "Content Creation",
+    desc: "Creating engaging content through ideas, storytelling and visual communication.",
+    indo: "Membuat konten menarik melalui ide, cerita dan komunikasi visual."
+  },
+  {
+    number: "02",
+    title: "Social Media Strategy",
+    desc: "Developing digital strategies to build audience engagement and brand identity.",
+    indo: "Mengembangkan strategi digital untuk membangun interaksi dan identitas brand."
+  },
+  {
+    number: "03",
+    title: "Video Editing",
+    desc: "Transforming raw footage into compelling visual stories.",
+    indo: "Mengolah footage menjadi cerita visual yang menarik."
+  },
+  {
+    number: "04",
+    title: "Creative Direction",
+    desc: "Turning concepts into creative ideas and visual experiences.",
+    indo: "Mengubah konsep menjadi ide kreatif dan pengalaman visual."
+  }
+];
+
+const projects = [
+  { number: "01", title: "Social Media Campaign", category: "CONTENT & STRATEGY", color: "orange" },
+  { number: "02", title: "Video Production", category: "VIDEO & STORYTELLING", color: "blue" },
+  { number: "03", title: "Visual Branding", category: "DESIGN & CREATIVE", color: "yellow" }
+];
 ---
 
 <!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fahmi — Creative & Digital Experience. Portfolio in content creation, social media and visual storytelling." />
+  <meta name="theme-color" content="#f7f5ef" />
+  <title>Fahmi — Creative & Digital Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <header class="navbar">
+    <a href="#" class="logo">FAHMI<span>✳</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#works">Works</a>
+      <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <span>✳ INDEPENDENT CREATIVE PORTFOLIO</span>
+        <span>INDONESIA · AVAILABLE FOR COLLABORATION</span>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow">HELLO, I'M FAHMI — CREATIVE ENTHUSIAST</p>
+        <h1>CREATIVE <span>&</span><br />DIGITAL<br /><span class="outline">EXPERIENCE.</span></h1>
+        <div class="hero-bottom">
+          <p>
+            Turning ideas into meaningful visual experiences.
+            <br />
+            Mengubah ide menjadi pengalaman visual yang bermakna.
+          </p>
+          <a href="#works" class="button">EXPLORE MY WORK ↗</a>
+        </div>
+      </div>
+      <div class="hero-star">✳</div>
+      <span class="hero-index">PORTFOLIO / 2026</span>
+    </section>
+
+    <section id="about" class="about section">
+      <div class="section-label">01 / ABOUT ME</div>
+      <div class="about-content">
+        <h2>CURIOUS MIND.<br /><span>CREATIVE SOUL.</span></h2>
+        <div class="about-text">
+          <p>
+            I'm Fahmi, a creative enthusiast with an interest in
+            content creation, social media and visual storytelling.
+          </p>
+          <p>
+            Saya senang mengeksplorasi ide, mengembangkan konsep,
+            dan mengubahnya menjadi karya digital yang komunikatif
+            serta memiliki karakter.
+          </p>
+          <p class="about-note">THINK DIFFERENT. CREATE WITH PURPOSE. ✳</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise" class="expertise section">
+      <div class="section-label">02 / MY EXPERTISE</div>
+      <h2>IDEAS INTO<br />ACTION.</h2>
+      <p class="section-intro">
+        What I bring to the creative table.
+        <br />Hal yang saya kembangkan dalam dunia kreatif.
+      </p>
+
+      <div class="service-list">
+        {services.map((service) => (
+          <article class="service">
+            <span class="service-number">{service.number}</span>
+            <div>
+              <h3>{service.title}</h3>
+              <p>{service.desc}</p>
+              <p class="indo">{service.indo}</p>
+            </div>
+            <span class="arrow">↗</span>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="works" class="works section">
+      <div class="section-label">03 / SELECTED WORKS</div>
+      <div class="works-heading">
+        <h2>MADE WITH<br /><span>CREATIVITY.</span></h2>
+        <p>
+          A collection of creative explorations.
+          <br />Kumpulan eksplorasi dan karya kreatif.
+        </p>
+      </div>
+
+      <div class="project-grid">
+        {projects.map((project) => (
+          <article class={`project ${project.color}`}>
+            <div class="project-art">
+              <span class="project-no">{project.number} / 03</span>
+              <span class="project-symbol">✳</span>
+              <strong>{project.title.toUpperCase()}</strong>
+              <span class="project-caption">CREATIVE ARCHIVE — 2026</span>
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>{project.title}</h3>
+                <p>{project.category}</p>
+              </div>
+              <span>↗</span>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="project-note">
+        * Project visuals are placeholders. Replace them with your actual work.
+        <br />
+        * Visual proyek masih berupa placeholder. Ganti dengan karya asli kamu.
+      </p>
+    </section>
+
+    <section class="statement">
+      <span>✳ A CREATIVE MINDSET</span>
+      <h2>DON'T JUST<br />MAKE IT LOOK<br /><span>GOOD.</span></h2>
+      <p>Make it meaningful. / Ciptakan sesuatu yang bermakna.</p>
+    </section>
+
+    <section id="contact" class="contact section">
+      <div class="section-label">04 / GET IN TOUCH</div>
+      <h2>HAVE A GOOD<br /><span>IDEA?</span></h2>
+      <p>
+        Let's turn it into something great.
+        <br />Mari wujudkan ide menjadi sesuatu yang luar biasa.
+      </p>
+      <a href="mailto:your@email.com" class="contact-button">
+        LET'S WORK TOGETHER ↗
+      </a>
+      <div class="social">
+        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
+        <a href="https://github.com/" target="_blank" rel="noreferrer">GITHUB ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="logo">FAHMI<span>✳</span></a>
+    <span>CREATED WITH CREATIVITY © 2026</span>
+    <a href="#">BACK TO TOP ↑</a>
+  </footer>
+</body>
 </html>
+
+<style>
+  :root {
+    --paper: #f7f5ef;
+    --ink: #191919;
+    --blue: #c9e0ff;
+    --orange: #ff7043;
+    --yellow: #f8d95b;
+    --green: #b8dfc7;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .navbar {
+    height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #dedbd3;
+  }
+  .logo {
+    font: 800 23px Syne, sans-serif;
+    letter-spacing: -1px;
+  }
+  .logo span { color: var(--orange); }
+  nav { display: flex; align-items: center; gap: 30px; font-size: 13px; }
+  nav a:hover, .social a:hover { color: var(--orange); }
+  .nav-contact {
+    background: var(--ink);
+    color: white;
+    padding: 12px 18px;
+  }
+  .hero {
+    min-height: 680px;
+    padding: 35px 9% 55px;
+    background: var(--blue);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-top, .hero-index {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+  .hero-top { display: flex; justify-content: space-between; }
+  .hero-content { margin-top: 105px; position: relative; z-index: 2; }
+  .eyebrow, .section-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+  }
+  h1, h2 {
+    font-family: Syne, sans-serif;
+    font-weight: 800;
+    letter-spacing: -5px;
+    line-height: .96;
+  }
+  h1 { font-size: clamp(65px, 10vw, 130px); margin: 25px 0; }
+  h1 > span:not(.outline) { color: var(--orange); }
+  .outline { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+  .hero-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 700px;
+    margin-top: 35px;
+  }
+  .hero-bottom p, .contact p { line-height: 1.8; font-size: 14px; }
+  .button, .contact-button {
+    background: var(--ink);
+    color: white;
+    padding: 18px 24px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .hero-star {
+    position: absolute;
+    right: 8%;
+    top: 24%;
+    font-size: 200px;
+    color: var(--orange);
+    transform: rotate(-15deg);
+  }
+  .hero-index { position: absolute; right: 9%; bottom: 35px; }
+  .section { padding: 110px 9%; }
+  .about-content {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    margin-top: 45px;
+  }
+  h2 { font-size: clamp(45px, 7vw, 82px); margin: 25px 0; }
+  .about h2 span, .works h2 span, .contact h2 span { color: var(--orange); }
+  .about-text { padding-top: 15px; max-width: 450px; }
+  .about-text p, .section-intro, .works-heading p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #666;
+  }
+  .about-note {
+    margin-top: 35px;
+    color: var(--ink) !important;
+    font-size: 11px !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .expertise { background: var(--green); }
+  .expertise h2 { margin-bottom: 15px; }
+  .section-intro { color: #444; }
+  .service-list { margin-top: 55px; border-top: 1px solid #777; }
+  .service {
+    display: grid;
+    grid-template-columns: 70px 1fr 35px;
+    gap: 20px;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid #777;
+  }
+  .service-number, .arrow { font-weight: 800; }
+  .service h3 { font: 700 25px Syne, sans-serif; margin: 0 0 8px; }
+  .service p { font-size: 13px; margin: 5px 0; }
+  .service .indo { color: #555; }
+  .arrow { font-size: 23px; }
+  .works { background: #fff; }
+  .works-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 50px;
+  }
+  .works-heading p { min-width: 210px; }
+  .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .project-art {
+    min-height: 320px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .project.orange .project-art { background: var(--orange); }
+  .project.blue .project-art { background: var(--blue); }
+  .project.yellow .project-art { background: var(--yellow); }
+  .project-no, .project-caption { font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+  .project-symbol { font-size: 90px; align-self: center; }
+  .project-art strong { font: 800 28px Syne, sans-serif; max-width: 250px; }
+  .project-info { display: flex; justify-content: space-between; align-items: center; }
+  .project-info h3 { font: 700 17px Syne, sans-serif; }
+  .project-info p, .project-note { font-size: 10px; color: #777; letter-spacing: 1px; }
+  .project-note { line-height: 1.8; margin-top: 30px; }
+  .statement {
+    padding: 100px 9%;
+    background: var(--yellow);
+    text-align: center;
+  }
+  .statement > span { font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+  .statement h2 { font-size: clamp(65px, 10vw, 120px); }
+  .statement h2 span { color: var(--orange); }
+  .statement p { font-size: 13px; }
+  .contact { background: var(--orange); }
+  .contact h2 { font-size: clamp(65px, 10vw, 115px); }
+  .contact-button { display: inline-block; margin-top: 20px; }
+  .social { display: flex; gap: 30px; margin-top: 90px; font-size: 11px; font-weight: 800; }
+  footer {
+    padding: 30px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--ink);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  @media(max-width: 700px) {
+    .navbar { height: auto; padding: 22px 6%; }
+    nav { gap: 12px; font-size: 10px; }
+    .nav-contact { padding: 9px; }
+    .hero { min-height: 600px; padding: 30px 7%; }
+    .hero-top span:last-child { display: none; }
+    .hero-content { margin-top: 115px; }
+    h1 { font-size: clamp(57px, 12vw, 85px); letter-spacing: -4px; }
+    .hero-star { font-size: 105px; top: 18%; right: 7%; }
+    .hero-bottom { align-items: flex-start; flex-direction: column; }
+    .section { padding: 80px 7%; }
+    .about-content { grid-template-columns: 1fr; gap: 10px; }
+    .works-heading { display: block; }
+    .project-grid { grid-template-columns: 1fr; }
+    .project-art { min-height: 280px; }
+    .service { grid-template-columns: 35px 1fr 20px; gap: 10px; }
+    .service h3 { font-size: 19px; }
+    .social { flex-wrap: wrap; gap: 18px; margin-top: 60px; }
+    footer { flex-wrap: wrap; gap: 20px; }
+  }
+</style>
