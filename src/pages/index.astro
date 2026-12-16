@@ -378,6 +378,7 @@ const projects = [
     font-size: 10px;
     letter-spacing: 1px;
   }
+ ```css
   @media(max-width: 700px) {
     .navbar { height: auto; padding: 22px 6%; }
     nav { gap: 12px; font-size: 10px; }
@@ -398,21 +399,17 @@ const projects = [
     .social { flex-wrap: wrap; gap: 18px; margin-top: 60px; }
     footer { flex-wrap: wrap; gap: 20px; }
   }
+
+  /* Profile Image */
+  .profile-image {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #ffc4a8;
+  }
 </style>
-
-.profile-image {
-  width: 100%;
-  max-width: 400px;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 24px;
-  background: #ffc4a8;
-}
-
-.profile-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
