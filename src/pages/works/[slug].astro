@@ -1,0 +1,32 @@
+---
+import { getProjects, getProjectBySlug, getRuntimeEnv } from "../../lib/portfolio";
+
+export const prerender = false;
+const env = getRuntimeEnv(Astro.locals);
+const slug = Astro.params.slug || "";
+const project = await getProjectBySlug(slug, env);
+if (!project) return new Response("Project not found", { status: 404 });
+const gallery = project.galleryImages || [];
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{project.title} — Fahmi</title>
+  <meta name="description" content={project.excerpt || project.title} />
+  <style>
+    :root{font-family:Arial,sans-serif;color:#191919;background:#f7f5ef}*{box-sizing:border-box}body{margin:0;padding:40px 7%}a{color:inherit;text-decoration:none}.top{display:flex;justify-content:space-between;margin-bottom:70px}.logo{font-weight:900;font-size:22px}h1{font-size:clamp(42px,8vw,88px);letter-spacing:-.06em;line-height:.95;margin:18px 0}.meta{font-size:11px;letter-spacing:1px;color:#777}.description{max-width:720px;line-height:1.8;color:#555;margin:28px 0 50px}.cover{width:100%;max-height:680px;object-fit:cover}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.gallery img{width:100%;display:block}.video{margin-top:50px}.video iframe{width:100%;aspect-ratio:16/9;border:0}@media(max-width:700px){body{padding:26px 6%}.gallery{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="top"><a class="logo" href="/">FAHMI ✳</a><a href="/gallery/images">← Image gallery</a></header>
+  <p class="meta">{project.category || "SELECTED WORK"} {project.year ? `/ ${project.year}` : ""}</p>
+  <h1>{project.title}</h1>
+  {project.excerpt && <p class="description">{project.excerpt}</p>}
+  {project.coverImage?.asset?.url && <img class="cover" src={project.coverImage.asset.url} alt={project.coverImage.alt || project.title}/>}
+  {project.description && <div class="description">{project.description.map((block: any) => block.children?.map((child: any) => child.text).join(" "))}</div>}
+  {gallery.length > 0 && <section class="gallery">{gallery.filter((image) => image.asset?.url).map((image) => <img src={image.asset!.url!} alt={image.alt || project.title} loading="lazy"/>)}</section>}
+  {project.cloudflareStreamUid && <section class="video"><h2>{project.videoTitle || "Project video"}</h2><iframe src={`https://iframe.videodelivery.net/${project.cloudflareStreamUid}`} title={project.videoTitle || project.title} allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen loading="lazy"></iframe></section>}
+</body>
+</html>
