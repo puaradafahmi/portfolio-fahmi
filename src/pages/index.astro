@@ -1,5 +1,6 @@
 
 ---
+export const prerender = false;
 import { getProjects, getRuntimeEnv } from "../lib/portfolio";
 
 const cmsProjects = await getProjects(getRuntimeEnv(Astro.locals));
@@ -31,11 +32,7 @@ const services = [
   }
 ];
 
-const projects = [
-  { number: "01", title: "Social Media Campaign", category: "CONTENT & STRATEGY", color: "orange" },
-  { number: "02", title: "Video Production", category: "VIDEO & STORYTELLING", color: "blue" },
-  { number: "03", title: "Visual Branding", category: "DESIGN & CREATIVE", color: "yellow" }
-];
+
 ---
 
 <!doctype html>
