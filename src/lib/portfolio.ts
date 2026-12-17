@@ -11,7 +11,7 @@ export interface PortfolioProject {
   category?: string;
   year?: string;
   excerpt?: string;
-  description?: string;
+  description?: Array<{ _key?: string; children?: Array<{ text?: string }> }>;
   coverImage?: PortfolioImage;
   galleryImages?: PortfolioImage[];
   cloudflareStreamUid?: string;
