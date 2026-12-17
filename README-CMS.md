@@ -1,21 +1,20 @@
 # Portfolio CMS setup
 
-The Astro site reads published project documents from Sanity at request time. The Sanity Studio lives in `/sanity` and is deployed separately from the Cloudflare Worker.
+The Astro site reads published project documents from the Sanity project `yk36jv33` at request time. The Sanity Studio lives in `/sanity` and is deployed separately from the Cloudflare Worker.
 
-## 1. Create Sanity project
-1. Create a project at https://www.sanity.io/manage.
-2. Copy its project ID.
-3. In `sanity/`, copy `.env.example` to `.env` and set `SANITY_STUDIO_PROJECT_ID`.
-4. Run `cd sanity && npm install && npm run dev`.
-5. Deploy Studio with `npm run deploy` when ready.
+## 1. Run Sanity Studio
+The project ID is already configured as `yk36jv33` and the dataset defaults to `production`.
+1. In `sanity/`, optionally copy `.env.example` to `.env` if you want to override the defaults.
+2. Run `cd sanity && npm install && npm run dev`.
+3. Deploy Studio with `npm run deploy` when ready.
 
 Sanity datasets are public by default. This portfolio uses public, read-only GROQ queries, so no write token is placed in the Astro Worker or browser. Keep the Studio authenticated with your Sanity account.
 
-## 2. Configure Cloudflare Worker variables
-Set these Worker variables in the Cloudflare dashboard:
-- `SANITY_PROJECT_ID`: project ID from Sanity.
-- `SANITY_DATASET`: usually `production`.
-- `SANITY_API_VERSION`: optional; defaults to `2025-01-01`.
+## 2. Cloudflare Worker
+The Astro app already uses project ID `yk36jv33` and dataset `production` as safe public defaults. You can override them in the Cloudflare dashboard with Worker variables:
+- `SANITY_PROJECT_ID`
+- `SANITY_DATASET`
+- `SANITY_API_VERSION` (defaults to `2025-01-01`)
 
 The homepage and gallery routes are Worker-rendered so they can read Sanity content at request time.
 
@@ -37,4 +36,4 @@ For this first version, upload the video through the Cloudflare dashboard: open 
 - homepage Selected Works: reads the same published Sanity project documents
 
 ## 6. Security and deployment
-Do not commit `sanity/.env`, Cloudflare API tokens, or Sanity write tokens. Set Worker variables through Cloudflare dashboard or Wrangler secrets/vars. No production deployment is triggered by this branch.
+The Sanity project ID is public configuration, not a secret. Do not commit Cloudflare API tokens or Sanity write tokens. No production deployment is triggered by this branch.
