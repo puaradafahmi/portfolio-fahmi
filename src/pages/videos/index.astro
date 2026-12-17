@@ -1,0 +1,24 @@
+---
+export const prerender = false;
+import { getProjects, getRuntimeEnv } from "../../lib/portfolio";
+
+const projects = (await getProjects(getRuntimeEnv(Astro.locals))).filter((project) => project.cloudflareStreamUid);
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Gallery — Fahmi</title>
+  <meta name="description" content="Video works and showreels by Fahmi." />
+  <style>
+    :root{font-family:Arial,sans-serif;color:#191919;background:#f7f5ef}*{box-sizing:border-box}body{margin:0;padding:48px 7%}a{color:inherit;text-decoration:none}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px}.logo{font-weight:900;font-size:22px}.back{font-size:13px}h1{font-size:clamp(44px,8vw,90px);letter-spacing:-.06em;line-height:.95;margin:0 0 16px}.intro{color:#666;margin-bottom:42px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.item iframe{width:100%;aspect-ratio:16/9;border:0;background:#111}.item h2{font-size:17px;margin:12px 0 4px}.item p{font-size:11px;color:#777;margin:0}@media(max-width:700px){body{padding:28px 6%}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="top"><a class="logo" href="/">FAHMI ✳</a><a class="back" href="/">← Back to portfolio</a></header>
+  <h1>VIDEO<br/>GALLERY.</h1>
+  <p class="intro">Motion, stories, and moving images.</p>
+  {projects.length ? <div class="grid">{projects.map((project) => <article class="item"><iframe src={`https://iframe.videodelivery.net/${project.cloudflareStreamUid}`} title={project.videoTitle || project.title} loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe><h2>{project.videoTitle || project.title}</h2><p>{project.category || "VIDEO WORK"}</p></article>)}</div> : <p>Belum ada video. Upload video ke Cloudflare Stream, lalu masukkan UID-nya pada proyek di Sanity Studio.</p>}
+</body>
+</html>

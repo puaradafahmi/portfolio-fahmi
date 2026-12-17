@@ -1,5 +1,10 @@
 
 ---
+export const prerender = false;
+import { getProjects, getRuntimeEnv } from "../lib/portfolio";
+
+const cmsProjects = await getProjects(getRuntimeEnv(Astro.locals));
+
 const services = [
   {
     number: "01",
@@ -27,11 +32,7 @@ const services = [
   }
 ];
 
-const projects = [
-  { number: "01", title: "Social Media Campaign", category: "CONTENT & STRATEGY", color: "orange" },
-  { number: "02", title: "Video Production", category: "VIDEO & STORYTELLING", color: "blue" },
-  { number: "03", title: "Visual Branding", category: "DESIGN & CREATIVE", color: "yellow" }
-];
+
 ---
 
 <!doctype html>
@@ -54,6 +55,8 @@ const projects = [
       <a href="#about">About</a>
       <a href="#expertise">Expertise</a>
       <a href="#works">Works</a>
+      <a href="/gallery/images">Images</a>
+      <a href="/videos">Videos</a>
       <a href="#contact" class="nav-contact">Let's Talk ↗</a>
     </nav>
   </header>
@@ -153,29 +156,30 @@ const projects = [
       </div>
 
       <div class="project-grid">
-        {projects.map((project) => (
-          <article class={`project ${project.color}`}>
+        {cmsProjects.map((project, index) => (
+          <a class={`project ${["orange", "blue", "yellow"][index % 3]}`} href={`/works/${project.slug.current}`}>
             <div class="project-art">
-              <span class="project-no">{project.number} / 03</span>
-              <span class="project-symbol">✳</span>
+              {project.coverImage?.asset?.url && <img class="project-cover" src={project.coverImage.asset.url} alt={project.coverImage.alt || project.title} loading="lazy" />}
+              {!project.coverImage?.asset?.url && <span class="project-symbol">✳</span>}
+              <span class="project-no">{String(index + 1).padStart(2, "0")} / {String(cmsProjects.length).padStart(2, "0")}</span>
               <strong>{project.title.toUpperCase()}</strong>
-              <span class="project-caption">CREATIVE ARCHIVE — 2026</span>
+              <span class="project-caption">{project.category || "CREATIVE ARCHIVE"} {project.year ? `— ${project.year}` : ""}</span>
             </div>
             <div class="project-info">
               <div>
                 <h3>{project.title}</h3>
-                <p>{project.category}</p>
+                <p>{project.category || "SELECTED WORK"}</p>
               </div>
               <span>↗</span>
             </div>
-          </article>
+          </a>
         ))}
       </div>
-      <p class="project-note">
-        * Project visuals are placeholders. Replace them with your actual work.
-        <br />
-        * Visual proyek masih berupa placeholder. Ganti dengan karya asli kamu.
-      </p>
+      {cmsProjects.length === 0 && <p class="project-note">Belum ada proyek yang dipublikasikan. Tambahkan karya melalui Sanity Studio untuk menampilkannya di sini.</p>}
+      <div class="gallery-links">
+        <a href="/gallery/images">EXPLORE IMAGE GALLERY ↗</a>
+        <a href="/videos">WATCH VIDEO GALLERY ↗</a>
+      </div>
     </section>
 
     <section class="statement">
@@ -362,7 +366,7 @@ const projects = [
   .project.orange .project-art { background: var(--orange); }
   .project.blue .project-art { background: var(--blue); }
   .project.yellow .project-art { background: var(--yellow); }
-  .project-no, .project-caption { font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+  .project-no, .project-caption { font-size: 10px; font-weight: 800; letter-spacing: 1px; position: relative; z-index: 1; }\n  .project-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }\n  .project-art:has(.project-cover)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0003, #0009); }\n  .project-art:has(.project-cover) strong, .project-art:has(.project-cover) .project-no, .project-art:has(.project-cover) .project-caption { color: white; }\n  .gallery-links { display:flex; gap:16px; flex-wrap:wrap; margin-top:30px; }\n  .gallery-links a { padding:14px 18px; border:1px solid #191919; font-size:10px; font-weight:800; letter-spacing:1px; }
   .project-symbol { font-size: 90px; align-self: center; }
   .project-art strong { font: 800 28px Syne, sans-serif; max-width: 250px; }
   .project-info { display: flex; justify-content: space-between; align-items: center; }
