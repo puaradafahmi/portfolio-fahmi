@@ -1,4 +1,3 @@
-
 ---
 export const prerender = false;
 import { getProjects, getRuntimeEnv } from "../lib/portfolio";
@@ -33,11 +32,12 @@ const services = [
   {
     number: "05",
     title: "Graphic Design & Illustration",
-    desc: "Designing clear, consistent, and engaging visual assets for both digital and print use, in alignment with the brand identity.",
-    indo: "Merancang aset visual yang jelas, konsisten, dan menarik untuk kebutuhan digital maupun cetak sesuai identitas merek."
+    desc: "Designing clear, consistent, and engaging visual assets for digital and print.",
+    indo: "Merancang aset visual yang jelas, konsisten, dan menarik untuk kebutuhan digital maupun cetak."
+  }
 ];
 
-
+const accents = ["lime", "violet", "coral"];
 ---
 
 <!doctype html>
@@ -45,394 +45,407 @@ const services = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Fahmi — Creative & Digital Experience. Portfolio in content creation, social media and visual storytelling." />
-  <meta name="theme-color" content="#f7f5ef" />
-  <title>Fahmi — Creative & Digital Experience</title>
+  <meta name="description" content="Fahmi — Creative & Digital Experience. Content creation, social media strategy, video editing, design and visual storytelling." />
+  <meta name="theme-color" content="#17191c" />
+  <title>Fahmi® — Creative & Digital Experience</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
-
 <body>
-  <header class="navbar">
-    <a href="#" class="logo">FAHMI<span>✳</span></a>
-    <nav>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Fahmi home">FAHMI<span>®</span></a>
+    <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#expertise">Expertise</a>
-      <a href="#works">Works</a>
+      <a href="#works">Works <sup>{String(cmsProjects.length).padStart(2, "0")}</sup></a>
       <a href="/gallery/images">Images</a>
-      <a href="/videos">Videos</a>
-      <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+      <a href="/videos">Motion</a>
     </nav>
+    <a class="header-cta" href="#contact">LET'S TALK <span>↗</span></a>
   </header>
 
-  <main>
+  <main id="top">
     <section class="hero">
-      <div class="hero-top">
-        <span>✳ CREATIVE PORTFOLIO</span>
-        <span>INDONESIA · AVAILABLE FOR COLLABORATION</span>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-meta mono">
+        <span><i class="status-dot"></i> INDEPENDENT CREATIVE PORTFOLIO</span>
+        <span>BASED IN INDONESIA · 2026</span>
       </div>
-
-      <div class="hero-content">
-        <p class="eyebrow">HELLO, I'M FAHMI — CREATIVE ENTHUSIAST</p>
-        <h1>CREATIVE <span>&</span><br />DIGITAL<br /><span class="outline">EXPERIENCE.</span></h1>
-        <div class="hero-bottom">
-          <p>
-            Turning ideas into meaningful visual experiences.
-            <br />
-            Mengubah ide menjadi pengalaman visual yang bermakna.
-          </p>
-          <a href="#works" class="button">EXPLORE MY WORK ↗</a>
+      <div class="hero-main">
+        <p class="eyebrow mono">HELLO, I'M FAHMI — CREATIVE ENTHUSIAST</p>
+        <h1>MAKE<br /><span class="headline-indent">IDEAS</span><br /><span class="headline-last">MATTER<span class="period">.</span></span></h1>
+        <div class="hero-side">
+          <div class="orbit-mark" aria-hidden="true">
+            <span class="orbit-ring"></span>
+            <span class="orbit-core">✳</span>
+            <span class="orbit-label mono">THINK / MAKE / REPEAT</span>
+          </div>
+          <p>Turning ideas into meaningful visual experiences. From strategy to stories, I make creative things with purpose.</p>
+          <a class="round-link" href="#works" aria-label="Explore selected works">↓</a>
         </div>
       </div>
-      <div class="hero-star">✳</div>
-      <span class="hero-index">PORTFOLIO / 2026</span>
+      <div class="hero-bottom mono">
+        <span>CONTENT · DESIGN · DIGITAL EXPERIENCE</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+      </div>
+      <span class="hero-sticker" aria-hidden="true">CREATIVITY<br />IS A<br />PRACTICE.</span>
     </section>
 
-    <section id="about" class="about section">
-      <div class="section-label">01 / ABOUT ME</div>
-<img
-  src="/images/fahmi-profile.jpg"
-  alt="Fahmi - Social Media Officer"
-  class="profile-image"
-/>
-      <div class="about-content">
-        <h2>CURIOUS MIND.<br /><span>CREATIVE SOUL.</span></h2>
-        <div class="about-text">
-          <p>
-            As a Sociology graduate who has high enthusiasm 
-            and motivation for new things. Humble and adaptable
-            person in a new social environment, with good 
-            communication and socialization.  Has high creativity 
-            and is able to work in teams and individuals. 
-            Experienced in design and illustration. Interest in 
-            Design, Marketing, illustration, Copywritting, Ssocial
-            Media, Graphic Design, Public Relation, Analytics.
-          </p>
-          <p>
-            Sebagai lulusan Sosiologi yang memiliki antusiasme 
-            dan motivasi tinggi terhadap hal-hal baru. 
-            Pribadi yang rendah hati dan mudah beradaptasi di 
-            lingkungan sosial baru, dengan kemampuan komunikasi 
-            dan sosialisasi yang baik. Memiliki kreativitas tinggi 
-            serta mampu bekerja baik dalam tim maupun secara 
-            individu. Berpengalaman dalam bidang desain dan 
-            ilustrasi. Memiliki minat di bidang Desain, 
-            Pemasaran, Ilustrasi, Penulisan Kreatif (Copywriting), 
-            Media Sosial, Desain Grafis, Hubungan Masyarakat (Public 
-            Relations), dan Analitik.
-          </p>
-          <p class="about-note">THINK DIFFERENT. CREATE WITH PURPOSE. ✳</p>
+    <section id="about" class="about section-shell">
+      <div class="section-kicker mono"><span>01 /</span> THE PERSON BEHIND THE PIXELS</div>
+      <div class="about-layout">
+        <div class="portrait-wrap">
+          <div class="portrait-frame">
+            <img src="/images/fahmi-profile.jpg" alt="Fahmi — Social Media Officer" class="profile-image" loading="lazy" />
+          </div>
+          <span class="portrait-index mono">FIG. 001 — FAHMI</span>
+          <span class="portrait-cross" aria-hidden="true">✳</span>
+        </div>
+        <div class="about-copy">
+          <p class="mono micro-label">A LITTLE INTRODUCTION</p>
+          <h2>CURIOUS<br />BY NATURE.<br /><em>CREATIVE</em><br />BY CHOICE.</h2>
+          <div class="about-description">
+            <p>As a Sociology graduate, I’m driven by curiosity, people, and new perspectives. I enjoy turning observations into ideas and ideas into visual experiences. With a background in design and illustration, I bring an adaptable mindset, clear communication, and a collaborative approach to every project.</p>
+            <p>Sebagai lulusan Sosiologi, saya tertarik pada manusia, perspektif, dan hal-hal baru. Saya senang mengubah pengamatan menjadi ide, lalu menerjemahkannya menjadi pengalaman visual. Berbekal pengalaman di bidang desain dan ilustrasi, saya membawa pola pikir adaptif, komunikasi yang baik, dan semangat kolaborasi dalam setiap proyek.</p>
+          </div>
+          <div class="about-signoff mono">THINK DIFFERENT. CREATE WITH PURPOSE. <span>✳</span></div>
         </div>
       </div>
     </section>
 
-    <section id="expertise" class="expertise section">
-      <div class="section-label">02 / MY EXPERTISE</div>
-      <h2>IDEAS INTO<br />ACTION.</h2>
-      <p class="section-intro">
-        What I bring to the creative table.
-        <br />Hal yang saya kembangkan dalam dunia kreatif.
-      </p>
-
-      <div class="service-list">
-        {services.map((service) => (
-          <article class="service">
-            <span class="service-number">{service.number}</span>
-            <div>
-              <h3>{service.title}</h3>
-              <p>{service.desc}</p>
-              <p class="indo">{service.indo}</p>
-            </div>
-            <span class="arrow">↗</span>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section id="works" class="works section">
-      <div class="section-label">03 / SELECTED WORKS</div>
-      <div class="works-heading">
-        <h2>MADE WITH<br /><span>CREATIVITY.</span></h2>
-        <p>
-          A collection of creative explorations.
-          <br />Kumpulan eksplorasi dan karya kreatif.
-        </p>
-      </div>
-
-      <div class="project-grid">
-        {cmsProjects.map((project, index) => (
-          <a class={`project ${["orange", "blue", "yellow"][index % 3]}`} href={`/works/${project.slug.current}`}>
-            <div class="project-art">
-              {project.coverImage?.asset?.url && <img class="project-cover" src={project.coverImage.asset.url} alt={project.coverImage.alt || project.title} loading="lazy" />}
-              {!project.coverImage?.asset?.url && <span class="project-symbol">✳</span>}
-              <span class="project-no">{String(index + 1).padStart(2, "0")} / {String(cmsProjects.length).padStart(2, "0")}</span>
-              <strong>{project.title.toUpperCase()}</strong>
-              <span class="project-caption">{project.category || "CREATIVE ARCHIVE"} {project.year ? `— ${project.year}` : ""}</span>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>{project.title}</h3>
-                <p>{project.category || "SELECTED WORK"}</p>
+    <section id="expertise" class="expertise">
+      <div class="section-shell expertise-inner">
+        <div class="section-kicker mono"><span>02 /</span> WHAT I BRING TO THE TABLE</div>
+        <div class="expertise-heading">
+          <h2>IDEAS NEED<br /><span>A WAY OUT.</span></h2>
+          <p>Different disciplines.<br />One creative mindset.</p>
+        </div>
+        <div class="service-list">
+          {services.map((service) => (
+            <article class="service">
+              <span class="service-number mono">{service.number}</span>
+              <div class="service-name">
+                <h3>{service.title}</h3>
+                <p>{service.desc}</p>
+                <p class="service-indo">{service.indo}</p>
               </div>
-              <span>↗</span>
-            </div>
-          </a>
-        ))}
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+          ))}
+        </div>
+        <div class="expertise-foot mono"><span>STRATEGY / STORY / VISUAL</span><span>ALWAYS IN PROGRESS ↗</span></div>
       </div>
-      {cmsProjects.length === 0 && <p class="project-note">Belum ada proyek yang dipublikasikan. Tambahkan karya melalui Sanity Studio untuk menampilkannya di sini.</p>}
-      <div class="gallery-links">
-        <a href="/gallery/images">EXPLORE IMAGE GALLERY ↗</a>
-        <a href="/videos">WATCH VIDEO GALLERY ↗</a>
+      <div class="expertise-stamp" aria-hidden="true">✳</div>
+    </section>
+
+    <section id="works" class="works section-shell">
+      <div class="section-kicker mono"><span>03 /</span> A FEW THINGS I'VE MADE</div>
+      <div class="works-heading">
+        <h2>SELECTED<br /><em>WORKS</em><span class="work-count mono">({String(cmsProjects.length).padStart(2, "0")})</span></h2>
+        <div class="works-intro">
+          <p>A collection of creative explorations, visual experiments, and stories built with intention.</p>
+          <p>Kumpulan eksplorasi kreatif, eksperimen visual, dan cerita yang dibuat dengan tujuan.</p>
+          <a href="/gallery/images" class="text-link mono">OPEN IMAGE ARCHIVE ↗</a>
+        </div>
+      </div>
+
+      {cmsProjects.length > 0 ? (
+        <div class="project-grid">
+          {cmsProjects.map((project, index) => (
+            <a class:list={["project-card", accents[index % accents.length], { "project-wide": index % 3 === 0 }]} href={`/works/${project.slug.current}`}>
+              <div class="project-visual">
+                {project.coverImage?.asset?.url ? (
+                  <img src={project.coverImage.asset.url} alt={project.coverImage.alt || project.title} loading="lazy" />
+                ) : (
+                  <div class="project-placeholder" aria-hidden="true"><span>✳</span><small class="mono">VISUAL<br />COMING<br />SOON</small></div>
+                )}
+                <span class="project-index mono">{String(index + 1).padStart(2, "0")} / {String(cmsProjects.length).padStart(2, "0")}</span>
+                <span class="project-open" aria-hidden="true">↗</span>
+                <span class="project-category mono">{project.category || "SELECTED WORK"}{project.year ? ` · ${project.year}` : ""}</span>
+              </div>
+              <div class="project-caption">
+                <h3>{project.title}</h3>
+                <span class="mono">VIEW CASE STUDY ↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-projects">
+          <span class="empty-symbol">✳</span>
+          <div><h3>THE CANVAS IS OPEN.</h3><p>Belum ada karya yang dipublikasikan. Tambahkan proyek melalui Sanity Studio untuk menampilkannya di sini.</p></div>
+          <a href="/gallery/images" class="text-link mono">VISIT IMAGE ARCHIVE ↗</a>
+        </div>
+      )}
+      <div class="archive-links">
+        <a href="/gallery/images"><span class="mono">01 / STILL IMAGES</span><strong>IMAGE ARCHIVE ↗</strong></a>
+        <a href="/videos"><span class="mono">02 / MOVING IMAGES</span><strong>MOTION ARCHIVE ↗</strong></a>
       </div>
     </section>
 
-    <section class="statement">
-      <span>✳ A CREATIVE MINDSET</span>
-      <h2>DON'T JUST<br />MAKE IT LOOK<br /><span>GOOD.</span></h2>
-      <p>Make it meaningful. / Ciptakan sesuatu yang bermakna.</p>
+    <section class="manifesto">
+      <div class="manifesto-top mono"><span>04 / CREATIVE MANIFESTO</span><span>NOT JUST DECORATION</span></div>
+      <h2>DON'T MAKE<br />IT JUST <span>LOOK</span><br /><span class="manifesto-outline">GOOD.</span></h2>
+      <div class="manifesto-bottom"><span class="manifesto-symbol">✳</span><p>Make it mean something.<br /><em>Ciptakan sesuatu yang punya makna.</em></p><span class="mono">IDEAS → IMPACT</span></div>
     </section>
 
-    <section id="contact" class="contact section">
-      <div class="section-label">04 / GET IN TOUCH</div>
-      <h2>HAVE A GOOD<br /><span>IDEA?</span></h2>
-      <p>
-        Let's turn it into something great.
-        <br />Mari wujudkan ide menjadi sesuatu yang luar biasa.
-      </p>
-      <a href="mailto:your@email.com" class="contact-button">
-        LET'S WORK TOGETHER ↗
-      </a>
-      <div class="social">
+    <section id="contact" class="contact section-shell">
+      <div class="section-kicker mono"><span>05 /</span> HAVE SOMETHING IN MIND?</div>
+      <div class="contact-layout">
+        <h2>LET'S MAKE<br /><em>IT HAPPEN.</em></h2>
+        <div class="contact-copy">
+          <p>Have a project, a question, or an idea worth exploring? I’d love to hear about it.</p>
+          <p>Punya proyek, pertanyaan, atau ide yang ingin dikembangkan? Mari mulai percakapan.</p>
+          <a class="contact-button" href="mailto:your@email.com">START A CONVERSATION <span>↗</span></a>
+        </div>
+      </div>
+      <div class="social-row mono">
         <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a>
         <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
         <a href="https://github.com/" target="_blank" rel="noreferrer">GITHUB ↗</a>
+        <span>OPEN TO GOOD COLLABORATIONS</span>
       </div>
     </section>
   </main>
 
-  <footer>
-    <a href="#" class="logo">FAHMI<span>✳</span></a>
-    <span>CREATED WITH CREATIVITY © 2026</span>
-    <a href="#">BACK TO TOP ↑</a>
+  <footer class="site-footer mono">
+    <a class="brand" href="#top">FAHMI<span>®</span></a>
+    <span>BUILT WITH CURIOSITY · © 2026</span>
+    <a href="#top">BACK TO TOP ↑</a>
   </footer>
 </body>
 </html>
 
 <style>
   :root {
-    --paper: #f7f5ef;
-    --ink: #191919;
-    --blue: #c9e0ff;
-    --orange: #ff7043;
-    --yellow: #f8d95b;
-    --green: #b8dfc7;
+    --ink: #292832;
+    --paper: #f3f0e9;
+    --muted: #9995a1;
+    --line: rgba(41, 40, 50, .17);
+    --lime: #d9e9df;
+    --violet: #cdbbe5;
+    --coral: #f1d2ce;
+    --white: #fffdfb;
+    --display: "Space Grotesk", sans-serif;
+    --body: "DM Sans", sans-serif;
+    --mono: "DM Mono", monospace;
   }
-
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); overflow-x: hidden; }
   a { color: inherit; text-decoration: none; }
-  .navbar {
-    height: 78px;
-    padding: 0 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #dedbd3;
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--lime); color: var(--ink); }
+  .mono { font-family: var(--mono); }
+  .site-header { height: 76px; padding: 0 6.5%; display: flex; align-items: center; justify-content: space-between; gap: 28px; background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+  .brand { font: 700 24px var(--display); letter-spacing: -1.5px; white-space: nowrap; }
+  .brand span { color: var(--violet); font-size: 13px; vertical-align: top; margin-left: 2px; }
+  nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 34px); font-size: 12px; font-weight: 700; }
+  nav a { transition: opacity .2s ease; }
+  nav a:hover { opacity: .55; }
+  nav sup { color: var(--violet); font: 10px var(--mono); }
+  .header-cta { padding: 12px 17px; background: var(--ink); color: var(--paper); font: 11px var(--mono); letter-spacing: .04em; transition: background .25s, color .25s; white-space: nowrap; }
+  .header-cta:hover { background: var(--lime); color: var(--ink); }
+  .header-cta span { margin-left: 12px; }
+  .hero { min-height: min(790px, calc(100svh - 76px)); padding: 30px 6.5% 24px; background: var(--ink); color: var(--paper); position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; }
+  .hero-grid { position: absolute; inset: 0; z-index: -1; opacity: .14; background-image: linear-gradient(rgba(242,239,231,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(242,239,231,.18) 1px, transparent 1px); background-size: 70px 70px; mask-image: linear-gradient(90deg, transparent, black 35%, black); }
+  .hero-meta, .hero-bottom { display: flex; justify-content: space-between; gap: 20px; color: #b8b7b0; font-size: 9px; letter-spacing: .08em; }
+  .hero-meta span:first-child { color: var(--lime); }
+  .status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+  .hero-main { position: relative; padding: 55px 0 40px; }
+  .eyebrow, .micro-label { color: var(--lime); font-size: 10px; letter-spacing: .12em; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.085em; line-height: .84; }
+  h1 { font-size: clamp(86px, 14.4vw, 205px); margin: 32px 0 0; position: relative; z-index: 2; }
+  .headline-indent { padding-left: 12vw; color: var(--lime); }
+  .headline-last { padding-left: 3vw; }
+  .period { color: var(--violet); }
+  .hero-side { position: absolute; right: 1%; bottom: 3%; width: 210px; z-index: 3; }
+  .hero-side p { font-size: 12px; line-height: 1.7; color: #c6c4bd; max-width: 190px; margin: 20px 0; }
+  .orbit-mark { width: 126px; height: 126px; position: relative; display: grid; place-items: center; }
+  .orbit-ring { position: absolute; inset: 0; border: 1px solid var(--violet); border-radius: 50%; }
+  .orbit-ring::before, .orbit-ring::after { content: ""; position: absolute; inset: 13px -8px; border: 1px solid var(--lime); border-radius: 50%; transform: rotate(55deg); }
+  .orbit-ring::after { transform: rotate(-55deg); border-color: var(--coral); }
+  .orbit-core { font-size: 48px; color: var(--lime); animation: spin 18s linear infinite; }
+  .orbit-label { position: absolute; bottom: -19px; width: 180px; text-align: center; font-size: 8px; letter-spacing: .13em; color: #a6a49d; }
+  .round-link { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #777; border-radius: 50%; font-size: 20px; transition: background .2s, color .2s; }
+  .round-link:hover { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+  .hero-sticker { position: absolute; right: 27%; top: 17%; width: 100px; height: 100px; display: grid; place-content: center; text-align: center; background: var(--violet); color: white; border-radius: 50%; font: 700 10px/1.2 var(--mono); transform: rotate(12deg); box-shadow: 0 0 0 8px rgba(118,104,245,.13); }
+  .section-shell { padding: 112px 9%; }
+  .section-kicker { font-size: 9px; letter-spacing: .12em; color: #6e6d67; }
+  .section-kicker span { color: var(--violet); margin-right: 10px; }
+  .about-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: 10%; align-items: center; margin-top: 70px; }
+  .portrait-wrap { position: relative; max-width: 410px; }
+  .portrait-frame { background: var(--lime); padding: 12px; transform: rotate(-3deg); position: relative; z-index: 1; }
+  .profile-image { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.8); }
+  .portrait-index { display: block; margin-top: 22px; font-size: 9px; color: #77756f; }
+  .portrait-cross { position: absolute; top: -38px; right: -25px; font-size: 78px; color: var(--violet); }
+  .micro-label { color: var(--violet); }
+  .about-copy h2 { font-size: clamp(54px, 7vw, 96px); margin: 22px 0 30px; }
+  .about-copy h2 em, .works-heading h2 em, .contact h2 em { color: var(--violet); font-style: normal; }
+  .about-description { max-width: 580px; display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+  .about-description p { color: #66645e; font-size: 12px; line-height: 1.9; }
+  .about-signoff { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 9px; letter-spacing: .08em; }
+  .about-signoff span { color: var(--violet); font-size: 16px; margin-left: 8px; }
+  .expertise { background: var(--lime); position: relative; overflow: hidden; }
+  .expertise-inner { position: relative; z-index: 1; }
+  .expertise .section-kicker { color: #454d2e; }
+  .expertise .section-kicker span { color: #6657e9; }
+  .expertise-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin: 45px 0 60px; }
+  .expertise-heading h2 { font-size: clamp(64px, 9vw, 126px); margin: 0; }
+  .expertise-heading h2 span { color: var(--violet); }
+  .expertise-heading > p { font-size: 13px; line-height: 1.7; margin: 0 4% 8px 0; }
+  .service-list { border-top: 1px solid rgba(23,25,28,.35); }
+  .service { display: grid; grid-template-columns: 65px 1fr 40px; gap: 20px; align-items: center; padding: 27px 12px; border-bottom: 1px solid rgba(23,25,28,.35); transition: background .25s, padding .25s; }
+  .service:hover { background: rgba(255,255,255,.28); padding-left: 24px; padding-right: 24px; }
+  .service-number { font-size: 10px; color: #5c6247; }
+  .service-name h3 { font: 600 clamp(21px, 2.5vw, 32px) var(--display); letter-spacing: -.05em; margin: 0 0 7px; }
+  .service-name p { font-size: 11px; line-height: 1.6; margin: 0; max-width: 650px; }
+  .service-name .service-indo { color: #5c6247; margin-top: 3px; }
+  .service-arrow { font-size: 25px; transition: transform .25s; }
+  .service:hover .service-arrow { transform: translate(5px,-5px); color: var(--violet); }
+  .expertise-foot { display: flex; justify-content: space-between; gap: 20px; margin-top: 25px; font-size: 9px; letter-spacing: .1em; }
+  .expertise-stamp { position: absolute; right: -65px; top: 18%; color: rgba(118,104,245,.1); font-size: 420px; transform: rotate(-18deg); }
+  .works { background: var(--paper); }
+  .works-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin: 55px 0 52px; }
+  .works-heading h2 { font-size: clamp(70px, 10vw, 140px); margin: 0; }
+  .work-count { color: var(--violet); font-size: 13px; letter-spacing: 0; vertical-align: top; margin-left: 12px; }
+  .works-intro { width: 250px; flex: 0 0 250px; }
+  .works-intro p { font-size: 11px; line-height: 1.8; color: #77756f; }
+  .text-link { display: inline-block; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-size: 9px; letter-spacing: .08em; font-weight: 500; }
+  .text-link:hover { color: var(--violet); border-color: var(--violet); }
+  .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 24px; }
+  .project-card { display: block; min-width: 0; }
+  .project-wide { grid-column: span 2; }
+  .project-visual { position: relative; min-height: 300px; aspect-ratio: 1.18 / 1; overflow: hidden; background: var(--violet); isolation: isolate; }
+  .project-wide .project-visual { aspect-ratio: 2.05 / 1; }
+  .project-card.lime .project-visual { background: var(--lime); }
+  .project-card.violet .project-visual { background: var(--violet); }
+  .project-card.coral .project-visual { background: var(--coral); }
+  .project-visual > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); z-index: -1; }
+  .project-card:hover .project-visual > img { transform: scale(1.045); }
+  .project-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8%; color: var(--ink); }
+  .project-placeholder span { font-size: clamp(90px, 17vw, 220px); line-height: 1; transition: transform .5s; }
+  .project-card:hover .project-placeholder span { transform: rotate(35deg) scale(1.1); }
+  .project-placeholder small { font-size: 10px; line-height: 1.5; letter-spacing: .08em; }
+  .project-index, .project-category { position: absolute; left: 22px; color: white; font-size: 9px; letter-spacing: .1em; text-shadow: 0 1px 8px #0008; }
+  .project-index { top: 22px; }
+  .project-category { bottom: 22px; }
+  .project-open { position: absolute; right: 18px; top: 18px; width: 42px; height: 42px; display: grid; place-items: center; background: var(--paper); border-radius: 50%; font-size: 20px; transition: transform .25s, background .25s; }
+  .project-card:hover .project-open { transform: rotate(45deg); background: var(--lime); }
+  .project-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; padding-top: 15px; }
+  .project-caption h3 { font: 600 20px var(--display); letter-spacing: -.04em; margin: 0; }
+  .project-caption > span { font-size: 8px; letter-spacing: .08em; white-space: nowrap; }
+  .empty-projects { min-height: 250px; padding: 38px; border: 1px solid var(--line); display: flex; align-items: center; gap: 25px; }
+  .empty-symbol { color: var(--violet); font-size: 55px; }
+  .empty-projects h3 { font: 700 24px var(--display); margin: 0 0 8px; }
+  .empty-projects p { color: #77756f; font-size: 12px; line-height: 1.7; max-width: 420px; margin: 0; }
+  .empty-projects .text-link { margin-left: auto; white-space: nowrap; }
+  .archive-links { display: grid; grid-template-columns: 1fr 1fr; margin-top: 70px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .archive-links a { display: flex; flex-direction: column; gap: 18px; padding: 25px 22px; transition: background .2s; }
+  .archive-links a + a { border-left: 1px solid var(--line); }
+  .archive-links a:hover { background: var(--lime); }
+  .archive-links span { font-size: 9px; color: #77756f; }
+  .archive-links strong { font: 600 23px var(--display); }
+  .manifesto { padding: 50px 9% 45px; background: var(--violet); color: white; overflow: hidden; }
+  .manifesto-top, .manifesto-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 9px; letter-spacing: .1em; }
+  .manifesto h2 { font-size: clamp(76px, 13vw, 185px); margin: 80px 0 65px; }
+  .manifesto h2 span { color: var(--lime); }
+  .manifesto-outline { color: transparent !important; -webkit-text-stroke: 1.5px white; }
+  .manifesto-bottom { border-top: 1px solid rgba(255,255,255,.35); padding-top: 22px; }
+  .manifesto-symbol { color: var(--lime); font-size: 36px; }
+  .manifesto-bottom p { margin: 0 auto 0 0; font: 600 17px/1.4 var(--display); letter-spacing: -.03em; }
+  .manifesto-bottom p em { font-size: 12px; font-style: normal; font-weight: 400; opacity: .7; }
+  .contact { background: var(--coral); padding-bottom: 50px; }
+  .contact .section-kicker span { color: white; }
+  .contact-layout { display: flex; justify-content: space-between; align-items: end; gap: 50px; margin: 65px 0 100px; }
+  .contact h2 { font-size: clamp(72px, 11vw, 155px); margin: 0; }
+  .contact h2 em { color: var(--paper); }
+  .contact-copy { width: 270px; flex: 0 0 270px; }
+  .contact-copy p { font-size: 12px; line-height: 1.8; }
+  .contact-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 35px; padding: 17px 20px; margin-top: 15px; background: var(--ink); color: white; font: 10px var(--mono); transition: background .2s, color .2s; }
+  .contact-button:hover { background: var(--lime); color: var(--ink); }
+  .contact-button span { font-size: 17px; }
+  .social-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding-top: 22px; border-top: 1px solid rgba(23,25,28,.35); font-size: 9px; letter-spacing: .08em; }
+  .social-row a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .social-row > span { color: rgba(23,25,28,.6); }
+  .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 27px 6.5%; background: var(--ink); color: var(--paper); font-size: 9px; letter-spacing: .08em; }
+  .site-footer .brand { font-family: var(--display); font-size: 21px; letter-spacing: -.06em; }
+  .site-footer a:last-child:hover { color: var(--lime); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 900px) {
+    .site-header { padding: 0 5%; gap: 16px; }
+    nav { gap: 14px; }
+    .section-shell { padding: 85px 6%; }
+    .about-layout { gap: 7%; }
+    .about-description { grid-template-columns: 1fr; gap: 8px; }
+    .hero-side { right: 0; width: 170px; }
+    .hero-sticker { right: 22%; }
   }
-  .logo {
-    font: 800 23px Syne, sans-serif;
-    letter-spacing: -1px;
+  @media (max-width: 680px) {
+    .site-header { height: auto; min-height: 68px; padding: 14px 5%; flex-wrap: wrap; }
+    .brand { font-size: 21px; }
+    nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 10px; padding-top: 8px; }
+    .header-cta { margin-left: auto; padding: 10px 12px; font-size: 9px; }
+    .hero { min-height: 690px; padding: 25px 6% 20px; }
+    .hero-meta span:last-child { display: none; }
+    .hero-main { padding-top: 95px; }
+    h1 { font-size: clamp(72px, 17vw, 115px); }
+    .headline-indent { padding-left: 7vw; }
+    .headline-last { padding-left: 1vw; }
+    .hero-side { position: relative; right: auto; bottom: auto; width: 100%; display: grid; grid-template-columns: 95px 1fr 40px; align-items: center; gap: 18px; margin-top: 45px; }
+    .orbit-mark { width: 82px; height: 82px; }
+    .orbit-core { font-size: 32px; }
+    .orbit-label { display: none; }
+    .hero-side p { font-size: 10px; margin: 0; }
+    .hero-sticker { width: 75px; height: 75px; font-size: 8px; top: 11%; right: 8%; }
+    .hero-bottom { font-size: 8px; }
+    .hero-bottom span:last-child { display: none; }
+    .section-shell { padding: 75px 6%; }
+    .about-layout { grid-template-columns: 1fr; gap: 55px; margin-top: 48px; }
+    .portrait-wrap { max-width: 330px; margin: 0 auto; width: 90%; }
+    .about-copy h2 { font-size: clamp(57px, 13vw, 82px); }
+    .about-description { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .about-description p { font-size: 10px; }
+    .expertise-heading { display: block; margin: 40px 0; }
+    .expertise-heading h2 { font-size: clamp(58px, 12vw, 90px); }
+    .expertise-heading > p { margin-top: 25px; }
+    .service { grid-template-columns: 32px 1fr 22px; gap: 10px; padding: 22px 4px; }
+    .service-name h3 { font-size: 19px; }
+    .service-name p { font-size: 10px; }
+    .expertise-foot { font-size: 7px; }
+    .works-heading { display: block; margin: 40px 0; }
+    .works-heading h2 { font-size: clamp(65px, 14vw, 95px); }
+    .works-intro { width: auto; margin-top: 28px; }
+    .project-grid { grid-template-columns: 1fr; gap: 35px; }
+    .project-wide { grid-column: auto; }
+    .project-visual, .project-wide .project-visual { min-height: 280px; aspect-ratio: 1.1 / 1; }
+    .project-caption h3 { font-size: 17px; }
+    .project-caption > span { font-size: 7px; }
+    .empty-projects { align-items: flex-start; flex-wrap: wrap; padding: 25px; gap: 14px; }
+    .empty-projects .text-link { margin-left: 0; }
+    .archive-links { grid-template-columns: 1fr; margin-top: 50px; }
+    .archive-links a + a { border-left: 0; border-top: 1px solid var(--line); }
+    .manifesto { padding: 40px 6%; }
+    .manifesto h2 { font-size: clamp(68px, 15vw, 105px); margin: 65px 0; }
+    .manifesto-top, .manifesto-bottom { font-size: 7px; }
+    .manifesto-bottom p { font-size: 14px; }
+    .manifesto-bottom p em { font-size: 10px; }
+    .contact-layout { display: block; margin: 48px 0 65px; }
+    .contact h2 { font-size: clamp(65px, 14vw, 100px); }
+    .contact-copy { width: auto; margin-top: 40px; }
+    .social-row { font-size: 8px; }
+    .site-footer { flex-wrap: wrap; padding: 24px 6%; font-size: 8px; }
   }
-  .logo span { color: var(--orange); }
-  nav { display: flex; align-items: center; gap: 30px; font-size: 13px; }
-  nav a:hover, .social a:hover { color: var(--orange); }
-  .nav-contact {
-    background: var(--ink);
-    color: white;
-    padding: 12px 18px;
+  @media (max-width: 390px) {
+    nav { font-size: 9px; }
+    .about-description { grid-template-columns: 1fr; }
+    .hero-main { padding-top: 115px; }
+    .hero { min-height: 720px; }
+    .manifesto h2 { font-size: 17vw; }
   }
-  .hero {
-    min-height: 680px;
-    padding: 35px 9% 55px;
-    background: var(--blue);
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-top, .hero-index {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-  }
-  .hero-top { display: flex; justify-content: space-between; }
-  .hero-content { margin-top: 105px; position: relative; z-index: 2; }
-  .eyebrow, .section-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: 800;
-  }
-  h1, h2 {
-    font-family: Syne, sans-serif;
-    font-weight: 800;
-    letter-spacing: -5px;
-    line-height: .96;
-  }
-  h1 { font-size: clamp(65px, 10vw, 130px); margin: 25px 0; }
-  h1 > span:not(.outline) { color: var(--orange); }
-  .outline { color: transparent; -webkit-text-stroke: 2px var(--ink); }
-  .hero-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 700px;
-    margin-top: 35px;
-  }
-  .hero-bottom p, .contact p { line-height: 1.8; font-size: 14px; }
-  .button, .contact-button {
-    background: var(--ink);
-    color: white;
-    padding: 18px 24px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
-  .hero-star {
-    position: absolute;
-    right: 8%;
-    top: 24%;
-    font-size: 200px;
-    color: var(--orange);
-    transform: rotate(-15deg);
-  }
-  .hero-index { position: absolute; right: 9%; bottom: 35px; }
-  .section { padding: 110px 9%; }
-  .about-content {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 60px;
-    margin-top: 45px;
-  }
-  h2 { font-size: clamp(45px, 7vw, 82px); margin: 25px 0; }
-  .about h2 span, .works h2 span, .contact h2 span { color: var(--orange); }
-  .about-text { padding-top: 15px; max-width: 450px; }
-  .about-text p, .section-intro, .works-heading p {
-    font-size: 14px;
-    line-height: 1.9;
-    color: #666;
-  }
-  .about-note {
-    margin-top: 35px;
-    color: var(--ink) !important;
-    font-size: 11px !important;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
-  .expertise { background: var(--green); }
-  .expertise h2 { margin-bottom: 15px; }
-  .section-intro { color: #444; }
-  .service-list { margin-top: 55px; border-top: 1px solid #777; }
-  .service {
-    display: grid;
-    grid-template-columns: 70px 1fr 35px;
-    gap: 20px;
-    align-items: center;
-    padding: 25px 0;
-    border-bottom: 1px solid #777;
-  }
-  .service-number, .arrow { font-weight: 800; }
-  .service h3 { font: 700 25px Syne, sans-serif; margin: 0 0 8px; }
-  .service p { font-size: 13px; margin: 5px 0; }
-  .service .indo { color: #555; }
-  .arrow { font-size: 23px; }
-  .works { background: #fff; }
-  .works-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 30px;
-    margin-bottom: 50px;
-  }
-  .works-heading p { min-width: 210px; }
-  .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .project-art {
-    min-height: 320px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-  }
-  .project.orange .project-art { background: var(--orange); }
-  .project.blue .project-art { background: var(--blue); }
-  .project.yellow .project-art { background: var(--yellow); }
-  .project-no, .project-caption { font-size: 10px; font-weight: 800; letter-spacing: 1px; position: relative; z-index: 1; }\n  .project-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }\n  .project-art:has(.project-cover)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0003, #0009); }\n  .project-art:has(.project-cover) strong, .project-art:has(.project-cover) .project-no, .project-art:has(.project-cover) .project-caption { color: white; }\n  .gallery-links { display:flex; gap:16px; flex-wrap:wrap; margin-top:30px; }\n  .gallery-links a { padding:14px 18px; border:1px solid #191919; font-size:10px; font-weight:800; letter-spacing:1px; }
-  .project-symbol { font-size: 90px; align-self: center; }
-  .project-art strong { font: 800 28px Syne, sans-serif; max-width: 250px; }
-  .project-info { display: flex; justify-content: space-between; align-items: center; }
-  .project-info h3 { font: 700 17px Syne, sans-serif; }
-  .project-info p, .project-note { font-size: 10px; color: #777; letter-spacing: 1px; }
-  .project-note { line-height: 1.8; margin-top: 30px; }
-  .statement {
-    padding: 100px 9%;
-    background: var(--yellow);
-    text-align: center;
-  }
-  .statement > span { font-size: 11px; font-weight: 800; letter-spacing: 2px; }
-  .statement h2 { font-size: clamp(65px, 10vw, 120px); }
-  .statement h2 span { color: var(--orange); }
-  .statement p { font-size: 13px; }
-  .contact { background: var(--orange); }
-  .contact h2 { font-size: clamp(65px, 10vw, 115px); }
-  .contact-button { display: inline-block; margin-top: 20px; }
-  .social { display: flex; gap: 30px; margin-top: 90px; font-size: 11px; font-weight: 800; }
-  footer {
-    padding: 30px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--ink);
-    color: white;
-    font-size: 10px;
-    letter-spacing: 1px;
-  }
- ```css
-  @media(max-width: 700px) {
-    .navbar { height: auto; padding: 22px 6%; }
-    nav { gap: 12px; font-size: 10px; }
-    .nav-contact { padding: 9px; }
-    .hero { min-height: 600px; padding: 30px 7%; }
-    .hero-top span:last-child { display: none; }
-    .hero-content { margin-top: 115px; }
-    h1 { font-size: clamp(57px, 12vw, 85px); letter-spacing: -4px; }
-    .hero-star { font-size: 105px; top: 18%; right: 7%; }
-    .hero-bottom { align-items: flex-start; flex-direction: column; }
-    .section { padding: 80px 7%; }
-    .about-content { grid-template-columns: 1fr; gap: 10px; }
-    .works-heading { display: block; }
-    .project-grid { grid-template-columns: 1fr; }
-    .project-art { min-height: 280px; }
-    .service { grid-template-columns: 35px 1fr 20px; gap: 10px; }
-    .service h3 { font-size: 19px; }
-    .social { flex-wrap: wrap; gap: 18px; margin-top: 60px; }
-    footer { flex-wrap: wrap; gap: 20px; }
-  }
-
-  /* Profile Image */
-  .profile-image {
-    display: block;
-    width: 100%;
-    max-width: 400px;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center;
-    overflow: hidden;
-    border-radius: 24px;
-    background: #ffc4a8;
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
   }
 </style>
