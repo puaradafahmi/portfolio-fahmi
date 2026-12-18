@@ -1,0 +1,121 @@
+---
+import "../styles/global.css";
+
+const assetBase = "https://portfolio-fahmi.puarada-fahmi.workers.dev/images";
+
+const services = [
+  { number: "01", title: "Content Creation", description: "Membuat konten menarik melalui ide, storytelling, dan komunikasi visual." },
+  { number: "02", title: "Social Media Strategy", description: "Mengembangkan strategi digital untuk membangun interaksi dan identitas brand." },
+  { number: "03", title: "Video Editing", description: "Mengolah footage menjadi cerita visual yang menarik dan mudah diingat." },
+  { number: "04", title: "Creative Direction", description: "Mengubah konsep menjadi ide kreatif dan pengalaman visual." },
+  { number: "05", title: "Design & Illustration", description: "Menerjemahkan konsep menjadi desain grafis dan ilustrasi." }
+];
+
+const projects = [
+  { number: "01", title: "Social Media Officer", category: "CONTENT & STRATEGY", subtitle: "Content planning, campaign, and social storytelling.", image: assetBase + "/social-media.webp" },
+  { number: "02", title: "Video Production & Editing", category: "EDITING & STORYTELLING", subtitle: "Turning raw footage into visual narratives.", image: assetBase + "/video-production.webp" },
+  { number: "03", title: "Visual Illustration & Design", category: "DESIGN & ILLUSTRATION", subtitle: "Visual exploration through design and illustration.", image: assetBase + "/visual-design.webp" }
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Fahmi — creative portfolio in content creation, social media strategy, video editing, design, and visual storytelling." />
+    <meta name="theme-color" content="#11120f" />
+    <title>Fahmi — Creative Portfolio</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#top" aria-label="Fahmi home">F<span>.</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#work">Work</a>
+      </nav>
+      <a class="header-link" href="#contact">Let's talk ↗</a>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <div class="hero-meta mono"><span>CREATIVE PORTFOLIO / FAHMI</span><span>INDONESIA · 2026</span></div>
+        <div class="hero-main">
+          <div class="hero-copy">
+            <p class="eyebrow">A CREATIVE MIND WITH A SOCIAL PERSPECTIVE</p>
+            <h1>Make<br />ideas <em>move.</em></h1>
+            <p>Content, strategy, and visual storytelling. I turn thoughts into meaningful creative work for the digital world.</p>
+          </div>
+          <div class="hero-photo">
+            <img src={assetBase + "/fahmi-profile.jpg"} alt="Fahmi portrait" fetchpriority="high" />
+            <div class="photo-label mono"><span>01 / PROFILE</span><span>CURIOUS MIND<br />CREATIVE PRACTICE</span></div>
+          </div>
+        </div>
+        <div class="hero-footer mono"><span>CONTENT · DESIGN · DIGITAL</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </section>
+
+      <div class="ticker mono"><div class="ticker-track"><span>THINK DEEPLY ✳</span><span>CREATE WITH PURPOSE ✳</span><span>STAY CURIOUS ✳</span><span>THINK DEEPLY ✳</span></div></div>
+
+      <section id="about" class="about shell section">
+        <div class="section-top mono"><span>01 / ABOUT ME</span><span>THE PERSON BEHIND THE WORK</span></div>
+        <div class="about-grid">
+          <h2>Curious<br />by nature.<br /><em>Creative</em><br />by practice.</h2>
+          <div class="about-copy">
+            <p class="lead">I’m Fahmi, a creative enthusiast and Sociology graduate with a strong interest in design, marketing, and digital communication.</p>
+            <p>Saya senang mengeksplorasi hal baru, memahami cara orang terhubung dengan sebuah cerita, lalu menerjemahkannya menjadi ide dan karya visual. Saya terbiasa beradaptasi, berkomunikasi, serta bekerja secara kolaboratif maupun mandiri.</p>
+            <p>My interests include content creation, social media, illustration, graphic design, copywriting, public relations, and analytics.</p>
+            <div class="about-tags"><span>Creative Thinking</span><span>Visual Storytelling</span><span>Digital Communication</span><span>Audience Insight</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="expertise" class="services section">
+        <div class="shell">
+          <div class="section-top mono"><span>02 / EXPERTISE</span><span>WHAT I CAN BRING TO THE TABLE</span></div>
+          <div class="services-heading"><h2>From thought<br />to <em>form.</em></h2><p>Creative work is a process — from understanding the brief to shaping the final experience.</p></div>
+          <div class="service-list">
+            {services.map((service) => (
+              <article class="service-row">
+                <span class="num mono">{service.number}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="work shell section">
+        <div class="section-top mono"><span>03 / SELECTED WORK</span><span>CREATIVE ARCHIVE · 2026</span></div>
+        <div class="work-heading"><h2>Selected<br /><em>works.</em></h2><p>A collection of creative disciplines and visual explorations. Each project begins with an idea and takes shape through the process.</p></div>
+        <div class="project-grid">
+          {projects.map((project) => (
+            <article class="project">
+              <div class="project-image">
+                <img src={project.image} alt={project.title} loading="lazy" />
+                <div class="project-overlay"><span class="mono">{project.number} / 03</span><span class="arrow">↗</span></div>
+              </div>
+              <div class="project-meta">
+                <div><span class="category mono">{project.category}</span><h3>{project.title}</h3></div>
+                <p>{project.subtitle}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="statement">
+        <div class="shell"><span class="mono">A CREATIVE POINT OF VIEW / 04</span><h2>Good ideas<br />make people<br /><em>feel something.</em></h2></div>
+      </section>
+
+      <section id="contact" class="contact shell section">
+        <div class="section-top mono"><span>04 / CONTACT</span><span>HAVE SOMETHING IN MIND?</span></div>
+        <div class="contact-grid"><h2>Let's make<br />something <em>matter.</em></h2><div class="contact-copy"><p>Have a project, an idea, or simply want to connect? I’d love to hear what you’re working on.</p><a class="contact-button" href="https://github.com/puaradafahmi" target="_blank" rel="noreferrer">Connect on GitHub <span>↗</span></a></div></div>
+      </section>
+    </main>
+
+    <footer class="footer shell mono"><span>© {new Date().getFullYear()} FAHMI</span><span>MADE WITH CURIOSITY & INTENTION</span><a href="#top">BACK TO TOP ↑</a></footer>
+  </body>
+</html>
