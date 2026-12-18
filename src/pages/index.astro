@@ -33,10 +33,29 @@ const services = [
   }
 ];
 
+
 const projects = [
-  { number: "01", title: "Social Media Officer", category: "CONTENT & STRATEGY", color: "orange" },
-  { number: "02", title: "Video Production & Editing", category: "EDITING & STORYTELLING", color: "blue" },
-  { number: "03", title: "Visual Illustration & DESIGN", category: "DESIGN & ILLUSTRATION", color: "yellow" }
+  {
+    number: "01",
+    title: "Social Media Officer",
+    category: "CONTENT & STRATEGY",
+    color: "orange",
+    image: "/images/social-media.jpg"
+  },
+  {
+    number: "02",
+    title: "Video Production & Editing",
+    category: "EDITING & STORYTELLING",
+    color: "blue",
+    image: "/images/video-production.jpg"
+  },
+  {
+    number: "03",
+    title: "Visual Illustration & DESIGN",
+    category: "DESIGN & ILLUSTRATION",
+    color: "yellow",
+    image: "/images/visual-design.jpg"
+  }
 ];
 ---
 
@@ -148,41 +167,54 @@ const projects = [
       </div>
     </section>
 
-    <section id="works" class="works section">
-      <div class="section-label">03 / SELECTED WORKS</div>
-      <div class="works-heading">
-        <h2>MADE WITH<br /><span>CREATIVITY.</span></h2>
-        <p>
-          A collection of creative explorations.
-          <br />Kumpulan eksplorasi dan karya kreatif.
-        </p>
-      </div>
+    
+<section id="works" class="works section">
+  <div class="section-label">03 / SELECTED WORKS</div>
 
-      <div class="project-grid">
-        {projects.map((project) => (
-          <article class={`project ${project.color}`}>
-            <div class="project-art">
-              <span class="project-no">{project.number} / 03</span>
-              <span class="project-symbol">✳</span>
-              <strong>{project.title.toUpperCase()}</strong>
-              <span class="project-caption">CREATIVE ARCHIVE — 2026</span>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>{project.title}</h3>
-                <p>{project.category}</p>
-              </div>
-              <span>↗</span>
-            </div>
-          </article>
-        ))}
-      </div>
-      <p class="project-note">
-        * Project visuals are placeholders. Replace them with your actual work.
-        <br />
-        * Visual proyek masih berupa placeholder. Ganti dengan karya asli kamu.
-      </p>
-    </section>
+  <div class="works-heading">
+    <h2>MADE WITH<br /><span>CREATIVITY.</span></h2>
+    <p>
+      A collection of creative explorations.
+      <br />Kumpulan eksplorasi dan karya kreatif.
+    </p>
+  </div>
+
+  <div class="project-grid">
+    {projects.map((project) => (
+      <article class={`project ${project.color}`}>
+        <div class="project-art">
+          <img
+            src={project.image}
+            alt={project.title}
+            class="project-image"
+            loading="lazy"
+          />
+
+          <div class="project-overlay">
+            <span class="project-no">{project.number} / 03</span>
+            <span class="project-symbol">✳</span>
+            <strong>{project.title.toUpperCase()}</strong>
+            <span class="project-caption">CREATIVE ARCHIVE — 2026</span>
+          </div>
+        </div>
+
+        <div class="project-info">
+          <div>
+            <h3>{project.title}</h3>
+            <p>{project.category}</p>
+          </div>
+          <span>↗</span>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="project-note">
+    * Project visuals are placeholders. Replace them with your actual work.
+    <br />
+    * Visual proyek masih berupa placeholder. Ganti dengan karya asli kamu.
+  </p>
+</section>
 
     <section class="statement">
       <span>✳ A CREATIVE MINDSET</span>
@@ -957,3 +989,96 @@ footer a:hover {
     transition-duration: .01ms !important;
   }
 }
+/* SELECTED WORKS - IMAGE GALLERY */
+
+.project-art {
+  position: relative;
+  min-height: 380px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  isolation: isolate;
+}
+
+.project-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  z-index: -2;
+}
+
+.project:hover .project-image {
+  transform: scale(1.08);
+}
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.15) 0%,
+    transparent 35%,
+    rgba(0,0,0,.75) 100%
+  );
+  transition: background .4s ease;
+}
+
+.project:hover .project-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.25),
+    rgba(0,0,0,.8)
+  );
+}
+
+.project-overlay .project-no,
+.project-overlay .project-caption {
+  color: white;
+}
+
+.project-overlay .project-symbol {
+  font-size: 65px;
+  align-self: flex-end;
+  color: white;
+  opacity: .85;
+}
+
+.project-overlay strong {
+  font-family: Syne, sans-serif;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.1;
+  max-width: 90%;
+  text-shadow: 0 2px 15px rgba(0,0,0,.3);
+}
+
+.project-info {
+  padding: 12px 4px;
+}
+
+.project-info > span {
+  font-size: 24px;
+  transition: transform .3s ease;
+}
+
+.project:hover .project-info > span {
+  transform: translate(5px,-5px);
+}
+
+@media (max-width: 700px) {
+  .project-art {
+    min-height: 320px;
+  }
+
+  .project-overlay {
+    padding: 20px;
+  }
+}
+
