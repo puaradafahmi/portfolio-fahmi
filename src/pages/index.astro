@@ -34,6 +34,7 @@ const services = [
 ];
 
 
+
 const projects = [
   {
     number: "01",
@@ -51,7 +52,7 @@ const projects = [
   },
   {
     number: "03",
-    title: "Visual Illustration & Design",
+    title: "Visual Illustration & DESIGN",
     category: "DESIGN & ILLUSTRATION",
     color: "yellow",
     image: "/images/visual-design.webp"
@@ -182,21 +183,20 @@ const projects = [
   <div class="project-grid">
     {projects.map((project) => (
       <article class={`project ${project.color}`}>
-        <div class="project-art">
-          <img
-            src={project.image}
-            alt={project.title}
-            class="project-image"
-            loading="lazy"
-          />
+        
+<div class="project-art">
+  <img
+    src={project.image}
+    alt={project.title}
+    class="project-image"
+    loading="lazy"
+  />
 
-          <div class="project-overlay">
-            <span class="project-no">{project.number} / 03</span>
-            <span class="project-symbol">✳</span>
-            <strong>{project.title.toUpperCase()}</strong>
-            <span class="project-caption">CREATIVE ARCHIVE — 2026</span>
-          </div>
-        </div>
+  <span class="project-no">{project.number} / 03</span>
+  <span class="project-symbol">✳</span>
+  <strong>{project.title.toUpperCase()}</strong>
+  <span class="project-caption">CREATIVE ARCHIVE — 2026</span>
+</div>
 
         <div class="project-info">
           <div>
