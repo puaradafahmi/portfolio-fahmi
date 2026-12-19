@@ -81,7 +81,9 @@
 
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', event => {
-      const target = document.querySelector(link.getAttribute('href'));
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const target = document.querySelector(hash);
       if (!target) return;
       event.preventDefault();
       target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
