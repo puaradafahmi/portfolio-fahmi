@@ -229,3 +229,9 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--orange); outline-
   .orbit-core, .float-card { animation: none !important; }
   .project-art::before { display: none; }
 }
+
+/* Keep the original star visible without colliding with the new orbit */
+.hero-star { top: 5%; right: 5%; font-size: 108px; opacity: .72; }
+@media (max-width:700px) {
+  .hero-star { top: 5%; right: 6%; font-size: 68px; opacity: .62; }
+}
