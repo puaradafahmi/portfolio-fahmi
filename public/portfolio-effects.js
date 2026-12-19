@@ -21,8 +21,9 @@
   );
   revealTargets.forEach((element, index) => {
     element.classList.add('reveal');
-    if (element.matches('.profile-image')) element.dataset.reveal = 'left';
-    else if (element.matches('.about-content,.works-heading')) element.dataset.reveal = 'right';
+    // Keep all section entrances vertical for a consistent slide language.
+    element.dataset.slide = 'from-bottom';
+    if (element.matches('.section-label,.works-heading')) element.dataset.slide = 'from-top';
     if (element.classList.contains('service')) element.style.transitionDelay = (index % 5) * 65 + 'ms';
     if (element.classList.contains('project')) element.style.transitionDelay = (index % 3) * 100 + 'ms';
   });
