@@ -69,11 +69,25 @@
   updateScrollUI();
 
   if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const hero = document.querySelector('.hero');
+    const orbit = document.querySelector('.hero-orbit');
+    if (hero && orbit) {
+      hero.addEventListener('pointermove', event => {
+        const rect = hero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        orbit.style.transform = 'translate3d(' + (x * -15).toFixed(1) + 'px,' + (y * -13).toFixed(1) + 'px,0) rotateY(' + (x * 5).toFixed(1) + 'deg) rotateX(' + (y * -4).toFixed(1) + 'deg)';
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => { orbit.style.transform = ''; });
+    }
+
     document.querySelectorAll('.project').forEach(card => {
       card.addEventListener('pointermove', event => {
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width;
         const y = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty('--pointer-x', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--pointer-y', (y * 100).toFixed(1) + '%');
         card.style.transform = 'perspective(900px) rotateX(' + ((.5 - y) * 4).toFixed(2) + 'deg) rotateY(' + ((x - .5) * 5).toFixed(2) + 'deg) translateY(-5px)';
       });
       card.addEventListener('pointerleave', () => { card.style.transform = ''; });
