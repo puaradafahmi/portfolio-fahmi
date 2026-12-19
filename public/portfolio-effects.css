@@ -75,9 +75,7 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--orange); outline-
 .about-content.reveal { transition-delay: 110ms; }
 .profile-image.reveal { transition-delay: 80ms; }
 .service.reveal { transition-duration: .9s; }
-.project.reveal { transition-duration: 1s; }
-.statement .reveal { transform: translate3d(0, 52px, 0); }
-.hero-content > * { will-change: transform, opacity; }
+.project.reveal { transition-duration: 1s; }.hero-content > * { will-change: transform, opacity; }
 @media (max-width:700px) {
   .reveal,
   .reveal[data-reveal="left"],
